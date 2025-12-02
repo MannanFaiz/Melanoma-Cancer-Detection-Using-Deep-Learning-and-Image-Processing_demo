@@ -1,79 +1,183 @@
-# Skin Cancer Detection Model
+# 🩺 Skin Cancer (Melanoma) Detection Using Deep Learning  
+*A Deep Learning–based system for detecting melanoma and non-melanoma skin lesions.*
 
-This repository contains Python code for generating a skin cancer detection model and using it to detect skin cancer from user-inputted images or videos. The model architecture is as follows:
+---
 
-```python
-model = Sequential()
-model.add(Conv2D(32, (3, 3), activation='relu', input_shape=(img_size[0], img_size[1], 3)))
-model.add(BatchNormalization())
-model.add(MaxPooling2D((2, 2)))
-model.add(Conv2D(64, (3, 3), activation='relu'))
-model.add(MaxPooling2D((2, 2)))
-model.add(Conv2D(128, (3, 3), activation='relu'))
-model.add(MaxPooling2D((2, 2)))
-model.add(Conv2D(128, (3, 3), activation='relu'))
-model.add(MaxPooling2D((2, 2)))
-model.add(Flatten())
-model.add(Dropout(0.5))
-model.add(Dense(512, activation='relu'))
-model.add(Dense(1, activation='sigmoid'))
-```
+## 📌 Overview  
+This project uses **Convolutional Neural Networks (CNNs)** with **TensorFlow/Keras** to classify dermoscopic skin images into melanoma vs non-melanoma categories.  
+It includes:  
+- Image preprocessing  
+- Model training (baseline + fine-tuned)  
+- Evaluation pipeline  
+- Grad-CAM heatmaps for explainability  
+- Clean folder structure without heavy datasets/models
 
-## Dataset
+⚠️ **Note:**  
+The dataset, trained model weights, and large image outputs are excluded from this repository (they must be downloaded separately).
 
-The dataset used for training and evaluation can be downloaded from Kaggle: [Skin Cancer Binary Classification Dataset](https://www.kaggle.com/datasets/kylegraupe/skin-cancer-binary-classification-dataset). It provides labeled images for binary classification of skin cancer.
+---
 
-## Dependencies
+## 📂 Project Structure  
+Skin-Cancer-Detection--OpenCV-TensorFlow-Keras/
+│
+├── app.py # Streamlit/Flask app for prediction
+├── evaluate_on_val.py # Model evaluation script
+├── fine_tune.py # Fine-tuning script for MobileNet / CNN
+├── gradcam_out/ # Small sample Grad-CAM heatmaps
+├── eval_outputs/ # Accuracy, confusion matrix, charts (light files)
+├── requirements.txt # Python dependencies
+└── README.md # Project documentation
 
-To run the code in this repository, you'll need the following dependencies:
+markdown
+Copy code
 
-- Python 3.x
-- TensorFlow
-- Keras
-- NumPy
-- OpenCV
+Excluded directories (not in repo but required for training):  
+- `HAM10000_images/` (raw images — 2.6GB)  
+- `data/` (preprocessed dataset — 2.6GB)  
+- `models/` (trained weights — ~150MB)  
+- `misclassified/` (visualization output — ~500MB)  
+- `venv/` (Python environment — 2GB)
 
-You can install the required packages using `pip`:
+---
 
-```shell
-pip install tensorflow keras numpy opencv-python
-```
+## 🎯 Objectives  
+- Detect melanoma at early stages using AI  
+- Build a reliable classification system  
+- Apply Grad-CAM for medical explainability  
+- Create a lightweight inference-ready app  
+- Provide a clean repository that excludes heavy files
 
-## Usage
+---
 
-1. Clone this repository to your local machine:
+## 🧠 Technologies Used  
+### **Deep Learning Frameworks**
+- TensorFlow  
+- Keras  
+- MobileNet / MobileNetV2 (transfer learning)
 
-```shell
-git clone https://github.com/your-username/your-repository.git
-cd your-repository
-```
+### **Computer Vision**
+- OpenCV  
+- Image preprocessing (resizing, normalization, augmentation)
 
-2. Download the Skin Cancer Binary Classification Dataset from the provided link and place it in the appropriate directory.
+### **ML Tools**
+- NumPy  
+- Matplotlib  
+- Scikit-learn  
 
-3. Use the provided code to train the skin cancer detection model.
+### **Deployment**
+- Streamlit / Flask  
+- Grad-CAM visualization
 
-4. Run the script to detect skin cancer from an image:
+---
 
-```shell
-python predict_image.py --image path/to/your/image.jpg
-```
+## 🏗️ Model Workflow  
+1. **Dataset Loading** — Images organized into class folders  
+2. **Preprocessing** — Resize → Normalize → Augment  
+3. **Model Training**  
+   - Baseline MobileNet model  
+   - Fine-tuned model with deeper layers unfrozen  
+4. **Evaluation**  
+   - Accuracy  
+   - Confusion matrix  
+   - Per-class metrics  
+5. **Explainability**  
+   - Grad-CAM heatmaps  
+6. **Prediction App**  
+   - User uploads image → model predicts → heatmap overlay
 
-5. Run the script to detect skin cancer from a video:
+---
 
-```shell
-python predict_video.py --video path/to/your/video.mp4
-```
+## 📊 Results  
+(Add your own results here)
 
-Make sure to replace `path/to/your/image.jpg` and `path/to/your/video.mp4` with the actual paths to your desired image and video files, respectively.
+Example:  
+- Baseline model accuracy: **85%**  
+- Fine-tuned model accuracy: **92%**  
+- ROC-AUC improved with fine-tuning  
 
-## Results
+---
 
-The skin cancer detection model, trained on the Skin Cancer Binary Classification Dataset, can accurately classify skin cancer from images and videos. You can modify the code and experiment with different architectures or hyperparameters to potentially improve the performance.
+## 📥 Download Dataset & Models  
+These files are **not included in the repo** due to size.  
+Add them manually to the project structure:
 
-## Acknowledgments
+/HAM10000_images
+/data
+/models
 
-- The Skin Cancer Binary Classification Dataset used in this project was sourced from Kaggle: [Skin Cancer Binary Classification Dataset](https://www.kaggle.com/datasets/kylegraupe/skin-cancer-binary-classification-dataset).
+yaml
+Copy code
 
-## License
+(You can add Google Drive / Kaggle link here)
 
-This project is licensed under the [MIT License](LICENSE).
+---
+
+## 🚀 Running the Project  
+
+### 1. Install dependencies  
+pip install -r requirements.txt
+
+bash
+Copy code
+
+### 2. Train the model  
+python fine_tune.py
+
+shell
+Copy code
+
+### 3. Evaluate performance  
+python evaluate_on_val.py
+
+shell
+Copy code
+
+### 4. Run the web app  
+python app.py
+
+yaml
+Copy code
+
+---
+
+## 🧪 Grad-CAM Explainability  
+This project uses **Grad-CAM** to show which image regions influenced the model’s prediction.  
+Outputs appear in:
+
+gradcam_out/
+
+yaml
+Copy code
+
+---
+
+## 🧹 Repository Cleanup  
+This repo intentionally **excludes**:  
+- dataset images  
+- preprocessed data  
+- trained model weights  
+- virtual environment  
+- misclassified visualization outputs  
+
+Such large files (5–8 GB total) must be kept locally or uploaded separately (e.g., Google Drive).
+
+---
+
+## 📌 Future Improvements  
+- Convert model to TensorFlow Lite  
+- Add lesion segmentation with U-Net  
+- Build FastAPI-based REST API  
+- Ensemble models for higher accuracy  
+
+---
+
+## 📜 License  
+This project is for **educational and research** purposes.
+
+---
+
+## 🙌 Acknowledgements  
+Dataset: **HAM10000** (Harvard Medical School)  
+Libraries: TensorFlow, Keras, OpenCV, Scikit-learn  
+
+---
